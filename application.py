@@ -35,7 +35,8 @@ CORS(
 )
 
 application.config['SECRET_KEY'] = 'gcsecretkey'
-client = MongoClient('mongodb+srv://tsbgalcontract:mymongodb26@cluster0.kppkt.mongodb.net/test?authSource=admin&replicaSet=atlas-8jvx35-shard-0&readPreference=primary&appname=MongoDB%20Compass&ssl=true')
+import os
+client = MongoClient(os.environ["CRM_MONGODB_URI"])
 db = client['galcontract_crm']
 users_collection = db['users']
 clients_collection = db['clients']
